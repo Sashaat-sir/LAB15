@@ -1,0 +1,38 @@
+<!DOCTYPE HTML>
+<html lang="uk">
+   <head>
+      <meta charset="UTF-8">
+      <title>Виконав: Гребінь , Група ПП-25</title>
+   </head>
+   <body>
+      <a href="../index.html">Назад на головну</a>
+      <br><br>
+      <h3>Завдання 1: Робота з рядками</h3>
+      <p>Введіть рядок (використовуйте '!' та цифри):</p>
+      <input type="text" id="inputString" placeholder="Приклад: якийсь чувак 12345!" style="width: 300px; padding: 5px;">
+      <button onclick="processString()">Виконати</button>
+      <div id="output" style="margin-top: 20px;"></div>
+      <script>
+         "use strict";
+
+         function processString() {
+             let input = document.getElementById("inputString").value;
+             
+             let modifiedString = input.replace(/!/g, '!I');
+             
+             let digitCount = 0;
+             for (let i = 0; i < input.length; i++) {
+                 if (input[i] >= '0' && input[i] <= '9') {
+                     digitCount++;
+                 }
+             }
+             
+             let outputDiv = document.getElementById("output");
+             outputDiv.innerHTML = 
+                 "<b>Вхідний рядок:</b> " + input + "<br>" +
+                 "<b>Модифікований рядок:</b> " + modifiedString + "<br>" +
+                 "<b>Кількість цифр у рядку:</b> " + digitCount;
+         }
+      </script>
+   </body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 4 - Лабораторна №15</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <a href="../index.html">
+                <img src="../icons/favicon_loader-icon.svg" alt="Логотип" class="header-logo">
+                Кафедра САПР
+            </a>
+        </h1>
+        <nav>
+            <a href="../index.html">Головна</a>
+            <a href="#contacts">Контакти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Завдання 4: Перемішування літер</h2>
+        <p>Програма перемішує букви місцями в кожному слові, крім першої та останньої.</p>
+        
+        <div class="task-container">
+            <label for="inputText">Введіть текст:</label>
+            <textarea id="inputText" placeholder="Напишіть речення тут..."></textarea>
+            
+            <div class="button-container" style="margin-top: 0; margin-bottom: 20px;">
+                <button onclick="scrambleText()" class="lab-btn">
+                    Перемішати
+                </button>
+            </div>
+            
+            <div class="result-box">
+                <strong>Результат:</strong>
+                <p id="outputText"></p>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <a href="../index.html" class="lab-btn" style="background-color: #6b7280;">
+                <i class="fa-solid fa-arrow-left"></i> На головну
+            </a>
+        </div>
+    </main>
+
+    <footer id="contacts">
+        <div class="footer-content">
+             <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-discord"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+             </div>
+        </div>
+        <p>© 2025 Кафедра САПР</p>
+    </footer>
+
+    <script>
+        function scrambleText() {
+            const input = document.getElementById('inputText').value;
+            const words = input.split(/([а-яА-Яa-zA-ZґҐєЄіІїЇ]+)/g);
+
+            const scrambledArray = words.map(part => {
+                if (!/[а-яА-Яa-zA-ZґҐєЄіІїЇ]/.test(part) || part.length <= 3) {
+                    return part;
+                }
+
+                const chars = part.split('');
+                const first = chars[0];
+                const last = chars[chars.length - 1];
+                const middle = chars.slice(1, chars.length - 1);
+
+                for (let i = middle.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [middle[i], middle[j]] = [middle[j], middle[i]];
+                }
+
+                return first + middle.join('') + last;
+            });
+
+            document.getElementById('outputText').textContent = scrambledArray.join('');
+        }
+    </script>
+</body>
+</html>

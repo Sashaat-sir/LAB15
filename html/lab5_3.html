@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3 - Лабораторна №15</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <a href="../index.html">
+                <img src="../icons/favicon_loader-icon.svg" alt="Логотип" class="header-logo">
+                Кафедра САПР
+            </a>
+        </h1>
+        <nav>
+            <a href="../index.html">Головна</a>
+            <a href="#contacts">Контакти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Завдання 3: Шифрування (Зсув)</h2>
+        <p>Програма замінює кожну літеру наступною за нею в алфавіті («я» -> «а»).</p>
+        
+        <div class="task-container">
+            <label for="inputText">Введіть текст:</label>
+            <textarea id="inputText" placeholder="Напишіть щось тут..."></textarea>
+            
+            <div class="button-container" style="margin-top: 0; margin-bottom: 20px;">
+                <button onclick="encryptText()" class="lab-btn">
+                 Зашифрувати
+                </button>
+            </div>
+            
+            <div class="result-box">
+                <strong>Результат:</strong>
+                <p id="outputText"></p>
+            </div>
+        </div>
+        
+        <div class="button-container">
+            <a href="../index.html" class="lab-btn" style="background-color: #6b7280;">
+                <i class="fa-solid fa-arrow-left"></i> На головну
+            </a>
+        </div>
+    </main>
+
+    <footer id="contacts">
+        <div class="footer-content">
+             <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-discord"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+             </div>
+        </div>
+        <p>© 2025 Кафедра САПР</p>
+    </footer>
+
+    <script>
+        function encryptText() {
+            const input = document.getElementById('inputText').value;
+            const ukrLower = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя";
+            const ukrUpper = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЮЯ";
+            const engLower = "abcdefghijklmnopqrstuvwxyz";
+            const engUpper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+            let result = '';
+
+            for (let i = 0; i < input.length; i++) {
+                let char = input[i];
+                let isHandled = false;
+
+                if (ukrLower.includes(char)) {
+                    let index = (ukrLower.indexOf(char) + 1) % ukrLower.length;
+                    result += ukrLower[index];
+                    isHandled = true;
+                } else if (ukrUpper.includes(char)) {
+                    let index = (ukrUpper.indexOf(char) + 1) % ukrUpper.length;
+                    result += ukrUpper[index];
+                    isHandled = true;
+                }
+                
+                if (!isHandled) {
+                    if (engLower.includes(char)) {
+                        let index = (engLower.indexOf(char) + 1) % engLower.length;
+                        result += engLower[index];
+                    } else if (engUpper.includes(char)) {
+                        let index = (engUpper.indexOf(char) + 1) % engUpper.length;
+                        result += engUpper[index];
+                    } else {
+                        result += char;
+                    }
+                }
+            }
+            document.getElementById('outputText').textContent = result;
+        }
+    </script>
+</body>
+</html>

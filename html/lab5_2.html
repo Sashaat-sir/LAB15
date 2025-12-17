@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №15 - Завдання 2</title>
+    <style>
+
+        input[type="text"] {
+            width: 400px;
+            padding: 5px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #767676;
+            border-radius: 2px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="../index.html">Назад на головну</a>
+
+    <h2>Завдання 2: Робота з рядками</h2>
+
+    <label for="userString">Введіть речення:</label>
+    <input type="text" id="userString" value="Який хороший сьогодні день!" placeholder="Введіть текст">
+
+    <br>
+
+    <button onclick="processString()">Обробити</button>
+
+    <div id="result" class="result-container"></div>
+
+    <script>
+        function processString() {
+            const input = document.getElementById('userString').value.trim();
+            const resultDiv = document.getElementById('result');
+
+            resultDiv.innerHTML = '';
+
+            if (!input) {
+                resultDiv.innerHTML = '<div style="color: red;">Будь ласка, введіть текст.</div>';
+                return;
+            }
+
+            let words = input.split(/\s+/).filter(Boolean);
+
+            if (words.length === 0) {
+                resultDiv.innerHTML = '<div style="color: red;">Рядок не містить слів.</div>';
+                return;
+            }
+            const firstWord = words[0];
+            const firstWordLength = firstWord.length;
+
+            const movedWord = words.shift(); 
+            words.push(movedWord);
+            
+            const newSentence = words.join(' ');
+
+            resultDiv.innerHTML = `
+                <div class="result-item">
+                    <strong>Перше слово:</strong> "${firstWord}" (Кількість літер: ${firstWordLength})
+                </div>
+                <div class="result-item">
+                    <strong>Результат перестановки:</strong><br>
+                    ${newSentence}
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
